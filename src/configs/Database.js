@@ -49,10 +49,10 @@ export async function initializeDatabase() {
             ssl: { rejectUnauthorized: false }
         });
 
-        const dbName = process.env.DB_DATABASE || 'deploy';
+        const dbName = process.env.DB_DATABASE;
 
-        await tempConnection.query(`CREATE DATABASE IF NOT EXISTS \${dbName}\;`);
-        await tempConnection.query(`USE \${dbName}\;`);
+        await tempConnection.query(`CREATE DATABASE IF NOT EXISTS \`${dbName}\`;`);
+        await tempConnection.query(`USE \`${dbName}\`;`);
 
         // Tabela categorias
         await tempConnection.query(`
