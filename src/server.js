@@ -1,4 +1,5 @@
 import 'dotenv/config'
+import { initializeDatabase } from './configs/Database.js';
 import routes from "./routes/routes.js";
 import express from "express";
 import cors from 'cors';
@@ -22,7 +23,12 @@ app.use('/' ,routes);
 
 const PORT = process.env.SERVER_PORT || 8081;
 
-app.listen(PORT, '0.0.0.0' ,  ()=>{
-    console.log(`Servidor rodando em: http://localhost:${8081}`)
-})
+initializeDatabase().then(() => {
+    app.listen(PORT, '0.0.0.0', () => {
+        console.log(`Servidor rodando em: http://localhost:${PORT}`);
+    });
+}).catch(err => {
+    console.error("Erro ao inicializar o banco de dados:", err);
+});
+
 console.log(process.env.DB_HOST);
